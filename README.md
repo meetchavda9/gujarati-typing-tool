@@ -26,3 +26,11 @@ Issues and pull requests welcome. If a word converts wrong, open an issue with t
 
 ## License
 MIT — free for everyone.
+
+## Live demo
+https://meetchavda9.github.io/gujarati-typing-tool/
+
+## Who uses it
+- Students writing Gujarati assignments and projects
+- Designers making Gujarati posters in Photoshop
+- Creators writing Gujarati captions and titles
