@@ -7,13 +7,15 @@
 <p>Type in English letters, get Gujarati instantly. Example: <b>kem cho</b> → કેમ છો</p>
 <textarea id="in" placeholder="Ahiya English ma lakho... (kem cho, maru naam Meet che)"></textarea>
 <textarea id="out" placeholder="Gujarati ahiya dekhase..." readonly></textarea>
-<button onclick="navigator.clipboard.writeText(document.getElementById('out').value);this.textContent='Copied ✓'">Copy Gujarati</button>
+<button onclick="document.getElementById('in').value='';document.getElementById('out').value=''">Clear</button> <button onclick="const b=new Blob([document.getElementById('out').value],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gujarati.txt';a.click()">Download .txt</button> <button onclick="navigator.clipboard.writeText(document.getElementById('out').value);this.textContent='Copied ✓'">Copy Gujarati</button>
 <p class="hint">Free & open source (MIT). Made for students, designers and creators who type Gujarati in Photoshop, captions and posts.</p>
 <script>
+const dict={kem:'કેમ',cho:'છો',maru:'મારું',naam:'નામ',che:'છે',tame:'તમે',hu:'હું',ane:'અને',gujarat:'ગુજરાત',rajkot:'રાજકોટ',aabhar:'આભાર',dhanyavaad:'ધન્યવાદ',shubh:'શુભ',savaar:'સવાર',raat:'રાત',dost:'દોસ્ત',mitra:'મિત્ર',prem:'પ્રેમ',kharu:'ખરું',saru:'સારું',bahu:'બહુ',ghano:'ઘણો',aaje:'આજે',kaale:'કાલે',have:'હવે',pachi:'પછી',kyaa:'ક્યાં',su:'શું',kem:'કેમ'};
 const vowels={aa:'આ',ai:'ઐ',au:'ઔ',a:'અ',ee:'ઈ',ii:'ઈ',e:'એ',oo:'ઊ',uu:'ઊ',o:'ઓ',i:'ઇ',u:'ઉ'};
 const signs={aa:'ા',ai:'ૈ',au:'ૌ',a:'',ee:'ી',ii:'ી',e:'ે',oo:'ૂ',uu:'ૂ',o:'ો',i:'િ',u:'ુ'};
 const cons={ksh:'ક્ષ',kh:'ખ',gh:'ઘ',chh:'છ',ch:'ચ',jh:'ઝ',th:'થ',dh:'ધ',ph:'ફ',bh:'ભ',sh:'શ',k:'ક',g:'ગ',j:'જ',t:'ટ',d:'ડ',n:'ન',p:'પ',b:'બ',m:'મ',y:'ય',r:'ર',l:'લ',v:'વ',w:'વ',s:'સ',h:'હ',f:'ફ',z:'ઝ',x:'ક્ષ',c:'ક',q:'ક'};
-function convert(s){let out='',i=0;s=s.toLowerCase();while(i<s.length){let matched=false;
+function convert(s){return s.split(/(\s+)/).map(w=>dict[w.toLowerCase()]||convertWord(w)).join('')}
+function convertWord(s){let out='',i=0;s=s.toLowerCase();while(i<s.length){let matched=false;
 for(const k of Object.keys(cons).sort((a,b)=>b.length-a.length)){if(s.startsWith(k,i)){let j=i+k.length,sign='';let vfound=false;
 for(const v of Object.keys(signs).sort((a,b)=>b.length-a.length)){if(s.startsWith(v,j)){sign=signs[v];j+=v.length;vfound=true;break}}
 out+=cons[k]+(vfound?sign:'્');i=j;matched=true;break}}
