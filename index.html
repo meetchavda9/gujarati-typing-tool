@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gujarati Typing Tool — Type English, Get Gujarati</title>
+<meta name="description" content="Free open-source Gujarati phonetic typing tool. Type in English letters and get Gujarati text instantly.">
+<style>body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 16px;background:#fff8ee;color:#222}h1{color:#e65100}textarea{width:100%;height:140px;font-size:20px;padding:12px;border:2px solid #ffb74d;border-radius:12px;box-sizing:border-box}button{background:#e65100;color:#fff;border:0;padding:12px 24px;border-radius:10px;font-size:16px;cursor:pointer;margin-top:10px}.hint{color:#666}</style></head>
+<body><h1>🇮🇳 Gujarati Typing Tool</h1>
+<p>Type in English letters, get Gujarati instantly. Example: <b>kem cho</b> → કેમ છો</p>
+<textarea id="in" placeholder="Ahiya English ma lakho... (kem cho, maru naam Meet che)"></textarea>
+<textarea id="out" placeholder="Gujarati ahiya dekhase..." readonly></textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('out').value);this.textContent='Copied ✓'">Copy Gujarati</button>
+<p class="hint">Free & open source (MIT). Made for students, designers and creators who type Gujarati in Photoshop, captions and posts.</p>
+<script>
+const vowels={aa:'આ',ai:'ઐ',au:'ઔ',a:'અ',ee:'ઈ',ii:'ઈ',e:'એ',oo:'ઊ',uu:'ઊ',o:'ઓ',i:'ઇ',u:'ઉ'};
+const signs={aa:'ા',ai:'ૈ',au:'ૌ',a:'',ee:'ી',ii:'ી',e:'ે',oo:'ૂ',uu:'ૂ',o:'ો',i:'િ',u:'ુ'};
+const cons={ksh:'ક્ષ',kh:'ખ',gh:'ઘ',chh:'છ',ch:'ચ',jh:'ઝ',th:'થ',dh:'ધ',ph:'ફ',bh:'ભ',sh:'શ',k:'ક',g:'ગ',j:'જ',t:'ટ',d:'ડ',n:'ન',p:'પ',b:'બ',m:'મ',y:'ય',r:'ર',l:'લ',v:'વ',w:'વ',s:'સ',h:'હ',f:'ફ',z:'ઝ',x:'ક્ષ',c:'ક',q:'ક'};
+function convert(s){let out='',i=0;s=s.toLowerCase();while(i<s.length){let matched=false;
+for(const k of Object.keys(cons).sort((a,b)=>b.length-a.length)){if(s.startsWith(k,i)){let j=i+k.length,sign='';let vfound=false;
+for(const v of Object.keys(signs).sort((a,b)=>b.length-a.length)){if(s.startsWith(v,j)){sign=signs[v];j+=v.length;vfound=true;break}}
+out+=cons[k]+(vfound?sign:'્');i=j;matched=true;break}}
+if(matched)continue;
+for(const v of Object.keys(vowels).sort((a,b)=>b.length-a.length)){if(s.startsWith(v,i)){out+=vowels[v];i+=v.length;matched=true;break}}
+if(matched)continue;out+=s[i];i++}
+return out.replace(/્(?=[\s.,!?]|$)/g,'').replace(/્([ક-હ])/g,'્$1')}
+document.getElementById('in').addEventListener('input',e=>{document.getElementById('out').value=convert(e.target.value)});
+</script></body></html>

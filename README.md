@@ -1,2 +1,28 @@
-# gujarati-typing-tool
-Type in English letters, get Gujarati text instantly. Free open-source Gujarati phonetic typing tool for students, designers and creators.
+# Gujarati Typing Tool 🇮🇳
+
+Type in English letters, get Gujarati text instantly.
+
+**Example:** `kem cho` → કેમ છો · `maru naam Meet che` → મારુ નામ મીટ છે
+
+## Why
+Students, designers and creators in Gujarat often need Gujarati text for Photoshop designs, Instagram captions, school projects and posts — but typing Gujarati script on a normal keyboard is hard. This free tool converts phonetic English typing to Gujarati in real time, with one-click copy.
+
+## Use
+Open `index.html` in any browser. No install, no sign-up, works offline.
+
+## Features
+- Real-time phonetic conversion (aa, ee, oo, kh, gh, chh, sh, ksh…)
+- One-click copy
+- Mobile friendly
+- Zero dependencies, single HTML file
+
+## Roadmap
+- Word suggestions / dictionary
+- Gujarati → English reverse mode
+- Font preview for designers
+
+## Contributing
+Issues and pull requests welcome. If a word converts wrong, open an issue with the English word and expected Gujarati.
+
+## License
+MIT — free for everyone.
