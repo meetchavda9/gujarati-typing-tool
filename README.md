@@ -11,6 +11,7 @@ Students, designers and creators in Gujarat often need Gujarati text for Photosh
 Open `index.html` in any browser. No install, no sign-up, works offline.
 
 ## Features
+- Word & character count, auto-save (your text stays after refresh)
 - Real-time phonetic conversion (aa, ee, oo, kh, gh, chh, sh, ksh…)
 - One-click copy
 - Mobile friendly

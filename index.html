@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gujarati Typing Tool — Type English, Get Gujarati</title>
-<meta name="description" content="Free open-source Gujarati phonetic typing tool. Type in English letters and get Gujarati text instantly.">
+<meta property="og:title" content="Gujarati Typing Tool"><meta property="og:description" content="Type English, get Gujarati instantly. Free open source."><meta name="description" content="Free open-source Gujarati phonetic typing tool. Type in English letters and get Gujarati text instantly.">
 <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:32px 16px 60px;background:linear-gradient(160deg,#fff3e0,#ffe0b2 45%,#ffccbc);color:#263238;min-height:100vh;box-sizing:border-box}
 .card{background:rgba(255,255,255,.92);border-radius:24px;padding:28px;box-shadow:0 18px 50px rgba(230,81,0,.22)}
 h1{color:#e65100;font-size:38px;margin:0 0 6px;letter-spacing:-.5px}.sub{color:#607d8b;margin:0 0 20px;font-size:17px}
@@ -17,7 +17,7 @@ button:hover{transform:translateY(-2px)}button.ghost{background:#fff;color:#e651
 <label>✍️ English ma lakho</label><textarea id="in" placeholder="Ahiya English ma lakho... (kem cho, maru naam Meet che)"></textarea>
 <label>🇮🇳 Gujarati</label><textarea id="out" placeholder="Gujarati ahiya dekhase..." readonly></textarea>
 <button onclick="document.getElementById('in').value='';document.getElementById('out').value=''">Clear</button> <button onclick="const b=new Blob([document.getElementById('out').value],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gujarati.txt';a.click()">Download .txt</button> <button onclick="navigator.clipboard.writeText(document.getElementById('out').value);this.textContent='Copied ✓'">Copy Gujarati</button>
-<div class=chips>Try: <span class=chip onclick="setT(this)">kem cho</span><span class=chip onclick="setT(this)">maru naam Meet che</span><span class=chip onclick="setT(this)">hu Rajkot thi chu</span><span class=chip onclick="setT(this)">aabhar dost</span></div><p class="hint">Free & open source (MIT). Made for students, designers and creators who type Gujarati in Photoshop, captions and posts.</p>
+<div class=chips>Try: <span class=chip onclick="setT(this)">kem cho</span><span class=chip onclick="setT(this)">maru naam Meet che</span><span class=chip onclick="setT(this)">hu Rajkot thi chu</span><span class=chip onclick="setT(this)">aabhar dost</span></div><p class=hint id=count></p><p class="hint">Free & open source (MIT). Made for students, designers and creators who type Gujarati in Photoshop, captions and posts.</p>
 <script>
 const dict={kem:'કેમ',cho:'છો',maru:'મારું',naam:'નામ',che:'છે',tame:'તમે',hu:'હું',ane:'અને',gujarat:'ગુજરાત',rajkot:'રાજકોટ',aabhar:'આભાર',dhanyavaad:'ધન્યવાદ',shubh:'શુભ',savaar:'સવાર',raat:'રાત',dost:'દોસ્ત',mitra:'મિત્ર',prem:'પ્રેમ',kharu:'ખરું',saru:'સારું',bahu:'બહુ',ghano:'ઘણો',aaje:'આજે',kaale:'કાલે',have:'હવે',pachi:'પછી',kyaa:'ક્યાં',su:'શું',kem:'કેમ'};
 const vowels={aa:'આ',ai:'ઐ',au:'ઔ',a:'અ',ee:'ઈ',ii:'ઈ',e:'એ',oo:'ઊ',uu:'ઊ',o:'ઓ',i:'ઇ',u:'ઉ'};
@@ -32,6 +32,7 @@ if(matched)continue;
 for(const v of Object.keys(vowels).sort((a,b)=>b.length-a.length)){if(s.startsWith(v,i)){out+=vowels[v];i+=v.length;matched=true;break}}
 if(matched)continue;out+=s[i];i++}
 return out.replace(/્(?=[\s.,!?]|$)/g,'').replace(/્([ક-હ])/g,'્$1')}
+const saved=localStorage.getItem('gtt');if(saved){const i=document.getElementById('in');i.value=saved;i.dispatchEvent(new Event('input'))}
 function setT(el){const i=document.getElementById('in');i.value=el.textContent;i.dispatchEvent(new Event('input'))}
-document.getElementById('in').addEventListener('input',e=>{document.getElementById('out').value=convert(e.target.value)});
+document.getElementById('in').addEventListener('input',e=>{const v=convert(e.target.value);document.getElementById('out').value=v;document.getElementById('count').textContent=v.trim()?v.trim().split(/\s+/).length+' shabdo · '+v.length+' akshar':'';localStorage.setItem('gtt',e.target.value)});
 </script></div></body></html>
